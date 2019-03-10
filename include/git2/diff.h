@@ -472,16 +472,31 @@ typedef struct {
 	 * Defaults to `GIT_INDEX_UPDATE_DEFAULT`.
 	 */
 	git_index_update_t update_index;
+
+	/**
+	 * Do not diff entries whose paths are lexicographically less than
+	 * range_start or greater than range_end. Empty or null values mean
+	 * no bound. It's legal to specify just one of the bounds, both, or
+	 * neither.
+	 * 
+	 * The range restriction can be combined with pathspec and applies
+	 * even when GIT_DIFF_DISABLE_PATHSPEC_MATCH is set.
+	 *
+	 * Ranged diffs of one index can run in parallel, so with a bound set
+	 * `GIT_INDEX_UPDATE_DEFAULT` means `GIT_INDEX_UPDATE_NONE`.
+	 */
+	const char *range_start;
+	const char *range_end;
 } git_diff_options;
 
 /** The current version of the diff options structure */
-#define GIT_DIFF_OPTIONS_VERSION 1
+#define GIT_DIFF_OPTIONS_VERSION 2
 
 /** Stack initializer for diff options.  Alternatively use
  * `git_diff_options_init` programmatic initialization.
  */
 #define GIT_DIFF_OPTIONS_INIT \
-	{ GIT_DIFF_OPTIONS_VERSION, 0, GIT_SUBMODULE_IGNORE_UNSPECIFIED, {NULL,0}, NULL, NULL, NULL, 3, 0, (git_oid_t)0, 0, 0, NULL, NULL, GIT_INDEX_UPDATE_DEFAULT }
+	{ GIT_DIFF_OPTIONS_VERSION, 0, GIT_SUBMODULE_IGNORE_UNSPECIFIED, {NULL,0}, NULL, NULL, NULL, 3, 0, (git_oid_t)0, 0, 0, NULL, NULL, GIT_INDEX_UPDATE_DEFAULT, NULL, NULL }
 
 /**
  * Initialize git_diff_options structure
